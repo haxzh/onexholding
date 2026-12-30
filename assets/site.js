@@ -1,6 +1,6 @@
 {
   // Paste the deployed Google Apps Script web app URL here to save enquiries to Sheets.
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxezY9lo5mZDDZNmI6EVDHjQ4Id0LHS4gZHdIuxBKiFhZXS3Ig-FjprI1a1wzZya0ffig/exec';
   const EMAIL = 'info@onexadvisors.com', WA = '971500005499';
 
   document.querySelectorAll('.menu').forEach(b => {
