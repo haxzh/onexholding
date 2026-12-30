@@ -47,6 +47,8 @@
             body: new URLSearchParams(d)
           });
           status.textContent = 'The save request was sent to Google Sheets. Choose email or WhatsApp below to send your enquiry.';
+          f.reset();
+          alert('Your enquiry has been submitted successfully.');
         } catch (error) {
           status.textContent = 'Google Sheets could not be reached. Your enquiry is still ready to send by email or WhatsApp.';
           console.error('Could not send enquiry to Google Sheets.', error);

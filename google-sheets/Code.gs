@@ -29,7 +29,8 @@ function doPost(e) {
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(['Submitted at', 'Name', 'Company', 'Email', 'Phone', 'Service', 'Message']);
     }
-    sheet.appendRow([
+    sheet.insertRowBefore(2);
+    sheet.getRange(2, 1, 1, 7).setValues([[
       new Date(),
       safeCell_(name),
       safeCell_(company),
@@ -37,7 +38,7 @@ function doPost(e) {
       safeCell_(phone),
       safeCell_(service),
       safeCell_(message)
-    ]);
+    ]]);
   } finally {
     lock.releaseLock();
   }
