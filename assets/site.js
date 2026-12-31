@@ -147,8 +147,13 @@
 
   const utilities = document.createElement('div');
   utilities.className = 'site-utilities';
-  utilities.innerHTML = `<a class="whatsapp-float" href="https://wa.me/${WA}" target="_blank" rel="noopener noreferrer" aria-label="${isArabic ? 'تواصل عبر واتساب' : 'Contact us on WhatsApp'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.7A8.2 8.2 0 1 1 20 11.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.3 1.8 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.4-.9-3.6-2-1.4-1.3-2.2-2.8-2.4-3.8-.2-.7.1-1.3.7-1.6Z" fill="currentColor"/></svg></a><button class="back-to-top" type="button" aria-label="${isArabic ? 'العودة إلى الأعلى' : 'Back to top'}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6M12 8v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  utilities.innerHTML = `<a class="whatsapp-float" href="https://wa.me/${WA}" target="_blank" rel="noopener noreferrer" aria-label="${isArabic ? 'تواصل عبر واتساب' : 'Contact us on WhatsApp'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.7A8.2 8.2 0 1 1 20 11.7Z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 7.8c.3-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.3 1.8 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1.1-.7 1.4-.4.4-1 .6-1.6.5-1.1-.2-2.4-.9-3.6-2-1.4-1.3-2.2-2.8-2.4-3.8-.2-.7.1-1.3.7-1.6Z" fill="#fff"/></svg></a><button class="back-to-top" type="button" aria-label="${isArabic ? 'العودة إلى الأعلى' : 'Back to top'}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6M12 8v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   document.body.append(utilities);
+  const whatsapp = utilities.querySelector('.whatsapp-float');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    whatsapp.classList.add('show-label');
+    setTimeout(() => whatsapp.classList.remove('show-label'), 4000);
+  }
   const backToTop = utilities.querySelector('.back-to-top');
   backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

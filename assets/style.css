@@ -150,6 +150,7 @@ h1{font-size:clamp(36px,4.700vw,62px);font-weight:750;letter-spacing:-.025em;lin
 .stone .tiles li,.stone .steps li{background:#fff}
 .steps{gap:18px;counter-reset:s}.steps li{border:0;background:#fff;border-radius:26px;padding:26px;counter-increment:s}.steps li::before{position:static;content:counter(s);display:grid;place-items:center;transform:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:750;margin-bottom:20px}.steps li:last-child::before{background:var(--gold);color:var(--navy)}
 .people svg,.people img{border-radius:28px}
+.people:not(.adv)>li:nth-child(2) img,.people:not(.adv)>li:nth-child(3) img{width:min(100%,220px);height:auto;aspect-ratio:1;border-radius:50%;margin-inline:auto;object-position:center 20%}
 .posts li{border:0;background:var(--stone);border-radius:28px;padding:30px}.stone .posts li{background:#fff}.posts{gap:20px}
 .ticks.boxed li,[dir=rtl] .ticks.boxed li{border-radius:20px}.note{border-radius:20px;background:#fff}
 details,details:first-of-type{border:0;background:var(--stone);border-radius:20px;margin-bottom:12px;padding:0 22px}
@@ -181,10 +182,20 @@ input,select,textarea{border-radius:16px}.out,.out pre{border-radius:18px}
 .unsplash-photo a{color:inherit}
 @media(max-width:640px){.hero .hero-photo{aspect-ratio:4/3}.unsplash-photo img{aspect-ratio:4/3}}
 
-.top .service-banner-photo{width:100%;height:240px;max-height:300px;object-fit:cover;border-radius:24px;box-shadow:0 14px 34px rgb(22 28 37/.12)}
+.top:has(.service-banner-photo, .profile-photo) .w{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(380px,38vw,520px);padding:clamp(32px,5vw,72px);background:transparent}
+.top:has(.service-banner-photo, .profile-photo) .w::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(20 28 43/.92),rgb(20 28 43/.74) 48%,rgb(20 28 43/.08))}
+.top:has(.service-banner-photo, .profile-photo) .w>div{position:relative;z-index:1;width:min(760px,72%)}
+.top:has(.service-banner-photo, .profile-photo) h1{color:#fff}
+.top:has(.service-banner-photo, .profile-photo) .lead,.top:has(.service-banner-photo, .profile-photo) .crumb,.top:has(.service-banner-photo, .profile-photo) .crumb a{color:rgb(255 255 255/.92)}
+.top .service-banner-photo,.top .profile-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:cover;border-radius:inherit;box-shadow:none}
 .service-photo-after{width:min(1240px,calc(100% - 40px));margin:clamp(36px,5vw,64px) auto;overflow:hidden;border-radius:28px;line-height:0}
 .service-photo-after img{display:block;width:100%;height:clamp(220px,32vw,420px);object-fit:cover}
-@media(max-width:820px){.top .service-banner-photo{max-width:250px;height:200px;margin:auto}}
+@media(max-width:820px){
+  .top:has(.service-banner-photo, .profile-photo) .w{min-height:clamp(380px,110vw,520px);padding:clamp(26px,7vw,40px);align-items:flex-end}
+  .top:has(.service-banner-photo, .profile-photo) .w::before{background:linear-gradient(0deg,rgb(20 28 43/.94),rgb(20 28 43/.72) 52%,rgb(20 28 43/.08))}
+  .top:has(.service-banner-photo, .profile-photo) .w>div{width:100%}
+}
+[dir=rtl] .top:has(.service-banner-photo, .profile-photo) .w::before{background:linear-gradient(270deg,rgb(20 28 43/.92),rgb(20 28 43/.74) 48%,rgb(20 28 43/.08))}
 
 .head.scrolled .w{background:var(--stone);box-shadow:0 14px 36px rgb(22 28 37/.14)}
 @media(max-width:1020px){
@@ -222,6 +233,16 @@ html,body{overflow-x:clip}
 .site-utilities.near-bottom{visibility:hidden;opacity:0;pointer-events:none;transform:translateY(8px)}
 .site-utilities a,.site-utilities button{display:grid;place-items:center;width:50px;height:50px;padding:12px;border:0;border-radius:50%;background:var(--gold);color:var(--navy);box-shadow:0 8px 24px color-mix(in srgb,var(--navy) 20%,transparent);cursor:pointer}
 .site-utilities svg{display:block;width:100%;height:100%}
+.site-utilities .whatsapp-float{position:relative;overflow:visible;color:#25d366}
+.site-utilities .whatsapp-float::before{content:"";position:absolute;inset:-5px;border:2px solid #25d366;border-radius:50%;opacity:0;animation:whatsapp-ring 2s ease-out infinite;pointer-events:none}
+.site-utilities .whatsapp-float svg{position:relative;z-index:1;transform-origin:center;animation:whatsapp-pulse 2s ease-in-out infinite}
+.site-utilities .whatsapp-float svg path:first-child{fill:#25d366;stroke:none}
+.site-utilities .whatsapp-float svg path:last-child{fill:#fff}
+.site-utilities .whatsapp-float::after{content:"Chat on WhatsApp";position:absolute;z-index:2;inset-inline-end:calc(100% + 10px);top:50%;padding:9px 13px;border-radius:999px;background:#fff;color:var(--navy);box-shadow:0 6px 18px rgb(22 28 37/.16);font-size:13px;font-weight:650;line-height:1;white-space:nowrap;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+html[lang=ar] .site-utilities .whatsapp-float::after{content:"تواصل عبر واتساب"}
+.site-utilities .whatsapp-float.show-label::after,.site-utilities .whatsapp-float:hover::after,.site-utilities .whatsapp-float:focus-visible::after{opacity:1;visibility:visible}
+@keyframes whatsapp-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes whatsapp-ring{0%{opacity:.45;transform:scale(.88)}70%,100%{opacity:0;transform:scale(1.38)}}
 .site-utilities [hidden]{display:none}
 .has-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .has-reveal .reveal.is-visible{opacity:1;transform:none}
@@ -233,3 +254,4 @@ html,body{overflow-x:clip}
   .site-utilities{inset-inline-end:12px;bottom:12px}
   .site-utilities a,.site-utilities button{width:46px;height:46px}
 }
+@media(prefers-reduced-motion:reduce){.site-utilities .whatsapp-float::before,.site-utilities .whatsapp-float svg{animation:none}}
