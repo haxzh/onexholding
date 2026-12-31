@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Image manager | OneX Global Advisors</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/people-images-admin.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+        <div class="w">
+            <a class="logo" href="index.html">OneX Global Advisors</a>
+            <nav aria-label="Admin navigation">
+                <ul><li><a href="index.html">View website</a></li></ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="band">
+            <div class="w image-admin">
+                <p class="small">Site administration</p>
+                <h1>Team and advisor images</h1>
+                <p class="lead">Manage the portraits shown on the English and Arabic pages.</p>
+                <!-- <p class="note image-admin-note">
+                    Paste a Cloudinary image URL for each person. URLs are saved only in this browser and will not
+                    sync to other devices or visitors. Contact-form enquiries continue to be saved in Google Sheets.
+                </p> -->
+                <form id="admin-login" class="image-admin-login" hidden>
+                    <label for="admin-password">Admin password</label>
+                    <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                    <!-- <p class="image-admin-login-help">Use the <code>ADMIN_PASSWORD</code> value in the project’s <code>.env</code> file.</p> -->
+                    <button class="btn dark" type="submit">Sign in</button>
+                </form>
+                <section id="image-panel" aria-labelledby="image-panel-title" hidden>
+                    <div class="image-admin-heading">
+                        <div>
+                            <h2 id="image-panel-title">Portraits</h2>
+                            <p>Use a secure Cloudinary delivery URL ending in an image file, then save it.</p>
+                        </div>
+                        <button id="admin-logout" class="btn line" type="button" aria-label="Log out of the admin panel">Logout</button>
+                    </div>
+                    <div class="image-admin-grid">
+                        <article class="image-admin-card" data-image-editor="emad">
+                            <img data-image-key="emad" src="image/Emad%20Alhajri.avif" alt="Emad Alhajri">
+                            <h3>Emad Alhajri</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-emad">Cloudinary URL</label>
+                            <input id="cloud-url-emad" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                        <article class="image-admin-card" data-image-editor="sunny">
+                            <img data-image-key="sunny" src="image/sunny%20bansal.jpeg" alt="Sunny Bansal">
+                            <h3>Sunny Bansal</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-sunny">Cloudinary URL</label>
+                            <input id="cloud-url-sunny" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                        <article class="image-admin-card" data-image-editor="nuzair">
+                            <img data-image-key="nuzair" src="image/nuzair.WEBP" alt="Mohamed Nuzair M">
+                            <h3>Mohamed Nuzair M</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-nuzair">Cloudinary URL</label>
+                            <input id="cloud-url-nuzair" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                        <article class="image-admin-card" data-image-editor="anja">
+                            <img data-image-key="anja" src="image/Anja%20Skovrlj.webp" alt="Anja Skovrlj">
+                            <h3>Anja Skovrlj</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-anja">Cloudinary URL</label>
+                            <input id="cloud-url-anja" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                        <article class="image-admin-card" data-image-editor="advisor-strategy">
+                            <img data-image-key="advisor-strategy" src="image/advisor1.webp" alt="Advisor, strategy and market entry">
+                            <h3>Advisor, strategy and market entry</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-advisor-strategy">Cloudinary URL</label>
+                            <input id="cloud-url-advisor-strategy" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                        <article class="image-admin-card" data-image-editor="advisor-finance">
+                            <img data-image-key="advisor-finance" src="image/advisor2.jpg" alt="Advisor, finance and investment">
+                            <h3>Advisor, finance and investment</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-advisor-finance">Cloudinary URL</label>
+                            <input id="cloud-url-advisor-finance" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                        <article class="image-admin-card" data-image-editor="advisor-tech">
+                            <img data-image-key="advisor-tech" src="image/advisor3.jpg" alt="Advisor, technology and digital">
+                            <h3>Advisor, technology and digital</h3>
+                            <p class="image-admin-state">Using original photo</p>
+                            <label for="cloud-url-advisor-tech">Cloudinary URL</label>
+                            <input id="cloud-url-advisor-tech" type="url" inputmode="url" placeholder="https://res.cloudinary.com/..." autocomplete="off">
+                            <div class="image-admin-actions">
+                                <button class="btn dark" data-save-url type="button">Save URL</button>
+                                <button class="btn line" data-reset-url type="button">Use original</button>
+                            </div>
+                        </article>
+                    </div>
+                    <button id="reset-all-images" class="btn line" type="button">Restore all original photos</button>
+                </section>
+                <p id="admin-status" class="image-admin-status" role="status" aria-live="polite">Checking admin session…</p>
+            </div>
+        </section>
+    </main>
+    <script src="assets/people-images.js"></script>
+    <script src="assets/people-images-admin.js"></script>
+</body>
+</html>

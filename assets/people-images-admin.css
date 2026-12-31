@@ -1,0 +1,32 @@
+.head nav{display:block!important;position:static;background:none;padding:0;border:0}
+.head nav ul{display:block}
+.head nav a{color:var(--navy)!important}
+.image-admin{max-width:1080px}
+.image-admin>h1{margin-bottom:12px}
+.image-admin-card>label{display:block;margin:16px 0 8px;font-weight:650}
+.image-admin-card input{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.image-admin-note{background:var(--stone)}
+.image-admin-login{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:420px;gap:12px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.image-admin-login label{font-weight:650}
+.image-admin-login input{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.image-admin-login-help{margin:0;color:var(--mute);font-size:14px}
+.image-admin-login .btn{justify-self:start;min-width:160px}
+.image-admin [hidden]{display:none}
+.image-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:48px 0 24px}
+.image-admin-heading h2{margin-bottom:8px}
+.image-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-bottom:28px}
+.image-admin-card{padding:18px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 34px rgb(22 28 37/.06)}
+.image-admin-card>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--stone);margin-bottom:18px}
+.image-admin-card h3{min-height:50px;margin-bottom:6px}
+.image-admin-state{min-height:26px;color:var(--mute);font-size:14px}
+.image-admin-card input{font-size:13px}
+.image-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.image-admin-actions .btn{flex:1;padding:10px 12px;font-size:14px}
+.image-admin-status{margin-top:24px;padding:14px 18px;border-radius:12px;background:var(--stone)}
+.image-admin-status.error{color:#8d2020;background:#fff0f0}
+.image-admin .btn:disabled{cursor:not-allowed;opacity:.55}
+
+@media(max-width:760px){
+  .image-admin-heading{align-items:flex-start;flex-direction:column}
+  .image-admin-grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}
+}

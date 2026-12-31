@@ -1,6 +1,12 @@
 {
   const EMAIL = 'info@onexadvisors.com', WA = '971500005499';
 
+  if (document.querySelector('img[data-image-key]')) {
+    const imageScript = document.createElement('script');
+    imageScript.src = new URL('people-images.js', document.currentScript.src).href;
+    document.head.append(imageScript);
+  }
+
   document.querySelectorAll('.menu').forEach(b => {
     const n = b.nextElementSibling;
     if (!n.id) n.id = `site-menu-${[...document.querySelectorAll('.menu')].indexOf(b) + 1}`;
